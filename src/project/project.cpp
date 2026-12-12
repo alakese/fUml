@@ -139,8 +139,8 @@ void Project::saveTheSceneToDatabase()
     i.toFront();
     while (i.hasNext())
     {
-        enrollment i ve seminar i sil...kaydet
-        sonra iki defa undo yap kaydet-> bazi assolar eskik
+        /* TODO (bug): enrollment i ve seminar i sil...kaydet
+           sonra iki defa undo yap kaydet-> bazi assolar eskik */
         if (AssociationItem *item = dynamic_cast<AssociationItem*>(i.next()))
         {
             if (item->id() == -1)

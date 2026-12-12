@@ -104,7 +104,8 @@ SOURCES     +=  main.cpp \
 
 RESOURCES   += resources/dockwidgets.qrc
 
-LIBS += -L$$PWD/Libs/ -lSyntaxChecker
+LIBS += -L$$PWD/libs/ -lSyntaxChecker
+unix: QMAKE_RPATHDIR += $$PWD/libs
 
 OTHER_FILES += \
     ../../Lotfusspunkt.pdf

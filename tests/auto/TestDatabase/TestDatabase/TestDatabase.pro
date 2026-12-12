@@ -23,6 +23,8 @@ SOURCES     +=  project/project.cpp \
                 db/sqldatabase.cpp \
                 tst_testdatabasetest.cpp
 
-LIBS += -L$$PWD/Libs/ -lSyntaxChecker
+# libSyntaxChecker is built by lib/SyntaxChecker.pro into src/libs
+LIBS += -L$$PWD/../../../../src/libs/ -lSyntaxChecker
+unix: QMAKE_RPATHDIR += $$PWD/../../../../src/libs
 
 DEFINES += SRCDIR=\\\"$$PWD/\\\"
