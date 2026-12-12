@@ -158,7 +158,7 @@ void Monitor::logMsg(const char *_string, int numArgs, ...)
     
     /* Write the message to the log file : C:/Users/user/AppData/Local/Temp */
     QString strPath = QDir::tempPath();
-    QString fullpath(strPath + "\\" + m_strLogFileName);
+    QString fullpath(strPath + "/" + m_strLogFileName);
     
     /* Open file for append */
     QFile file(fullpath);

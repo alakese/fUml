@@ -1,0 +1,4 @@
+# Built by lib/SyntaxChecker.pro on Linux
+src/libs/*.so*
+# Template copy created by an in-source build of src/src.pro
+/templates/

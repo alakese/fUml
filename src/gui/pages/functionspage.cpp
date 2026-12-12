@@ -3,7 +3,7 @@
 #include "../../gui/dialogs/classitemdialog.h"
 #include <QHBoxLayout>
 #include <QVBoxLayout>
-#include <QPushbutton>
+#include <QPushButton>
 #include <QGroupBox>
 #include <QListWidget>
 #include <QIcon>
