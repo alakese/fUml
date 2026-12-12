@@ -107,5 +107,9 @@ RESOURCES   += resources/dockwidgets.qrc
 LIBS += -L$$PWD/libs/ -lSyntaxChecker
 unix: QMAKE_RPATHDIR += $$PWD/libs
 
+# The app reads templates/*.tmp from <exe dir>/../templates, so copy them there after linking
+QMAKE_POST_LINK += $$QMAKE_MKDIR $$shell_path($$OUT_PWD/../templates) $$escape_expand(\\n\\t)
+QMAKE_POST_LINK += $$QMAKE_COPY $$shell_path($$PWD/templates/*.tmp) $$shell_path($$OUT_PWD/../templates/)
+
 OTHER_FILES += \
     ../../Lotfusspunkt.pdf

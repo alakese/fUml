@@ -21,6 +21,7 @@
 #include <QXmlStreamReader>
 #include <QXmlStreamWriter>
 #include <QFileDialog>
+#include <QDir>
 #include <QPrinter>
 #include <QUndoGroup>
 #include <QUndoView>
@@ -490,7 +491,7 @@ void MainWindow::projectNewActionTriggered()
 void MainWindow::projectLoadActionTriggered()
 {
     // TODO change directory
-    QString fileName = QFileDialog::getOpenFileName(this, tr("Load a project"), QString("D:\\Temp\\test"), tr("pj file (*.pj)"));
+    QString fileName = QFileDialog::getOpenFileName(this, tr("Load a project"), QDir::homePath(), tr("pj file (*.pj)"));
 
     /* Read project info from the project file .pj */
     if (fileName.isEmpty())

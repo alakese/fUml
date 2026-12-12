@@ -1,4 +1,5 @@
 #include "projectinputdialog.h"
+#include <QDir>
 #include "../../project/projectmanagement.h"
 #include <QFileDialog>
 #include <QSettings>
@@ -27,7 +28,7 @@ ProjectInputDialog::ProjectInputDialog(QDialog *parent) : QDialog(parent) {
     m_labelProjectPath->setText("Project path");
     m_editProjectPath = new QLineEdit(this);
     // TODO test path for db- delete this line
-    m_editProjectPath->setText("D:\\Temp\\test");
+    m_editProjectPath->setText(QDir::homePath());
     //
     m_labelProjectPath->setBuddy(m_editProjectPath);
     m_pButtonSelectPath = new QPushButton("Select...", this);

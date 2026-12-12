@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project status
 
-fUML ("Free UML tool") is an **unfinished** Qt5/C++ desktop app (started ~2014): draw UML class diagrams (classes, associations/aggregations/compositions), edit class members/functions/parameters, and generate C++ `.h`/`.cpp` files from the diagram. It was developed on Windows with Qt Creator and has not been built on Linux. Expect TODOs, commented-out code and half-implemented features; check whether something actually works before relying on it.
+fUML ("Free UML tool") is an **unfinished** Qt5/C++ desktop app (started ~2014): draw UML class diagrams (classes, associations/aggregations/compositions), edit class members/functions/parameters, and generate C++ `.h`/`.cpp` files from the diagram. It was developed on Windows with Qt Creator; the `linux-build` branch makes it build and run on Linux. Expect TODOs, commented-out code and half-implemented features; check whether something actually works before relying on it.
 
 ## Build
 
@@ -39,7 +39,7 @@ Known build pitfalls:
 
 **Undo/redo:** every user edit goes through `QUndoCommand` subclasses in `undo/classitem/` and `undo/assoitem/` (files named `nsClassItem_*` / `nsAssociationItem_*`), pushed onto the active project's undo stack. New edit operations should follow that pattern rather than mutating items directly.
 
-**Persistence:** a project is a SQLite file `<projectPath>/<name>.sqlite` (the load dialog filters `*.pj`, which is inconsistent). `SqlDatabase` opens the named connection `"DBConnectionName"` freshly inside each method on purpose, because several projects share it; see the class comment in `db/sqldatabase.h`. Tables: ClassItem, GeneralProperties, MemberProperties, FunctionProperties, ParameterProperties, RelationItem, RelationPoints (column enums in the header). Items carry DB ids. After insert, `Project::set*IdAsDbId` writes the generated id back so the next save does an UPDATE instead of an INSERT.
+**Persistence:** a project is an XML project file `<projectPath>/<name>.pj` (name, path, scene size, grid settings; written in `MainWindow`, read in `projectLoadActionTriggered`) plus the diagram in a SQLite file `<projectPath>/<name>.sqlite`. `SqlDatabase` opens the named connection `"DBConnectionName"` freshly inside each method on purpose, because several projects share it; see the class comment in `db/sqldatabase.h`. Tables: ClassItem, GeneralProperties, MemberProperties, FunctionProperties, ParameterProperties, RelationItem, RelationPoints (column enums in the header). Items carry DB ids. After insert, `Project::set*IdAsDbId` writes the generated id back so the next save does an UPDATE instead of an INSERT.
 
 **Code generation:** `Project::generateCode` → `GenerateCode::generate` reads `templates/ClassTemplate.tmp` from `applicationDirPath()/../templates/`. That template is a **binary `QDataStream` file** (Qt_5_3, magic `0x544D50` "TMP", version `1.0` as qreal, then a sequence of QStrings). Lines before `C_Begins_Here` are the header template, the rest the source template. Placeholders: `%CLASSNAME%`, `%NAMESPACE%`, `%PUBLIC_MEMBERS%`, `%PRIVATE_FUNCTIONS%`, …, and `CARIAGERETURN`. Output goes to `<projectPath>/SGen/`. To change a template you must re-serialize it with QDataStream; it cannot be edited as text. The writer tool ("BinaryWriter") is not in this repo.
 
@@ -52,4 +52,4 @@ Known build pitfalls:
 - Members are prefixed `m_` with a Hungarian hint (`m_pScene`, `m_strName`, `m_bDirty`). Doxygen `/*! \brief */` comments. Some comments are in German.
 - Signals/slots use the Qt5 function-pointer `connect` syntax.
 - Every new `.h`/`.cpp` must be added by hand to `HEADERS`/`SOURCES` in `src/src.pro` (and to the test `.pro` if the test needs it).
-- Hard-coded Windows paths exist (e.g. `D:\Temp\test` in the load dialog, `"\\"` separator for `Monitor.log` in `monitor.cpp`). Templates are looked up at `<exe dir>/../templates/`, which an out-of-source build does not provide.
+- Templates are looked up at `<exe dir>/../templates/`; `src.pro` copies `src/templates/*.tmp` there after linking (`QMAKE_POST_LINK`). The log is written to `QDir::tempPath()/Monitor.log`.
